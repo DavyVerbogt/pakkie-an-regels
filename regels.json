@@ -1,0 +1,141 @@
+{
+  "versie": 1,
+  "gmailZoekopdracht": "newer_than:60d -in:spam -in:trash (from:(aliexpress OR bol.com OR postnl OR dhl OR dpd OR gls OR ups OR amazon OR coolblue OR belsimpel OR dbrand) OR subject:(pakket OR bestelling OR bezorgd OR bezorging OR verzonden OR onderweg OR \"track & trace\" OR order OR shipped OR \"Pakkie-an:\"))",
+  "winkels": [
+    {
+      "stuk": "aliexpress",
+      "naam": "AliExpress"
+    },
+    {
+      "stuk": "bol.com",
+      "naam": "bol"
+    },
+    {
+      "stuk": "dhl",
+      "naam": "DHL"
+    },
+    {
+      "stuk": "postnl",
+      "naam": "PostNL"
+    },
+    {
+      "stuk": "dpd",
+      "naam": "DPD"
+    },
+    {
+      "stuk": "gls",
+      "naam": "GLS"
+    },
+    {
+      "stuk": "ups.com",
+      "naam": "UPS"
+    },
+    {
+      "stuk": "belsimpel",
+      "naam": "Belsimpel"
+    },
+    {
+      "stuk": "amazon",
+      "naam": "Amazon"
+    },
+    {
+      "stuk": "coolblue",
+      "naam": "Coolblue"
+    },
+    {
+      "stuk": "dbrand",
+      "naam": "dbrand"
+    }
+  ],
+  "statussen": [
+    {
+      "status": "Onderweg",
+      "patroon": "niet (?:worden )?bezorgd|niet thuis|gemist|mislukt|afhaalpunt|servicepunt|ligt klaar|op te halen|ophalen|vertraagd|vertraging"
+    },
+    {
+      "status": "Vandaag",
+      "patroon": "w(?:ordt|orden) vandaag bezorgd|vandaag bezorgd"
+    },
+    {
+      "status": "Gepland",
+      "patroon": "w(?:ordt|orden) morgen bezorgd|morgen bezorgd"
+    },
+    {
+      "status": "Bezorgd",
+      "patroon": "bezorgd|afgeleverd|delivered|zugestellt"
+    },
+    {
+      "status": "Vandaag",
+      "patroon": "vandaag|bezorger is onderweg|out for delivery|heute|voor de deur"
+    },
+    {
+      "status": "Gepland",
+      "patroon": "komen we bij je langs|morgen bezorgd|verwachte bezorg|expected delivery|bezorgmoment"
+    },
+    {
+      "status": "Onderweg",
+      "patroon": "nu bij |onderweg|op weg|in transit|unterwegs|sorteercentrum|regio van herkomst|update voor pakket|verlaten|opgehaald door|verzonden|shipped|versendet|douane|customs"
+    },
+    {
+      "status": "Besteld",
+      "patroon": "bedankt voor je bestelling|bestelling is geplaatst|bestellingen? bevestigd|bestelling .{0,40}bevestigd|order .*confirmed|wordt ingepakt|order received|bestätigt"
+    }
+  ],
+  "bezorgers": [
+    {
+      "naam": "PostNL",
+      "codes": [
+        "3S[A-Z0-9]{8,}",
+        "[A-Z]{2}\\d{9}NL"
+      ],
+      "afzender": [
+        "postnl"
+      ],
+      "volgUrl": "https://jouw.postnl.nl/track-and-trace/{code}-NL-{postcode}"
+    },
+    {
+      "naam": "DHL",
+      "codes": [
+        "JVGL[A-Z0-9]{8,}",
+        "JJD\\d{10,}",
+        "\\d{10}"
+      ],
+      "afzender": [
+        "dhl"
+      ],
+      "volgUrl": "https://www.dhl.com/nl-nl/home/tracking/tracking-parcel.html?submit=1&tracking-id={code}"
+    },
+    {
+      "naam": "DPD",
+      "codes": [
+        "0\\d{13}"
+      ],
+      "afzender": [
+        "dpd"
+      ],
+      "volgUrl": "https://tracking.dpd.de/status/nl_NL/parcel/{code}"
+    },
+    {
+      "naam": "UPS",
+      "codes": [
+        "1Z[A-Z0-9]{16}"
+      ],
+      "afzender": [
+        "ups.com"
+      ],
+      "volgUrl": "https://www.ups.com/track?loc=nl_NL&tracknum={code}"
+    },
+    {
+      "naam": "GLS",
+      "codes": [],
+      "afzender": [
+        "gls"
+      ],
+      "volgUrl": "https://gls-group.com/NL/nl/volg-je-pakket?match={code}"
+    }
+  ],
+  "bezorgdag": "\\b(?:op|vanaf|uiterlijk)\\s+((?:maan|dins|woens|donder|vrij|zater|zon)dag|morgen|vandaag)\\b[^.|]{0,80}?(?:bel|bezorg|lever|langs|komt|aan\\b)",
+  "openenAls": "nu bij |onderweg|op weg|komen we|verzonden|shipped|bezorgmoment|pakket|sorteercentrum|verlaten|opgehaald|douane",
+  "nietOpenenAls": "bezorgd|afgeleverd|delivered|bevestigd|ingepakt|geplaatst|betaling",
+  "deelOnderwerp": "Pakkie-an:"
+}
