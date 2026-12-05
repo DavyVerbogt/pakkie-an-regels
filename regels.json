@@ -1,6 +1,6 @@
 {
-  "versie": 1,
-  "gmailZoekopdracht": "newer_than:60d -in:spam -in:trash (from:(aliexpress OR bol.com OR postnl OR dhl OR dpd OR gls OR ups OR amazon OR coolblue OR belsimpel OR dbrand) OR subject:(pakket OR bestelling OR bezorgd OR bezorging OR verzonden OR onderweg OR \"track & trace\" OR order OR shipped OR \"Pakkie-an:\"))",
+  "versie": 2,
+  "gmailZoekopdracht": "newer_than:60d -in:spam -in:trash (from:(aliexpress OR bol.com OR postnl OR dhl OR dpd OR gls OR ups OR amazon OR coolblue OR belsimpel OR dbrand) OR subject:(pakket OR bestelling OR bezorgd OR bezorging OR verzonden OR onderweg OR \"track & trace\" OR order OR shipped OR zending OR shipment OR \"Pakkie-an:\"))",
   "winkels": [
     {
       "stuk": "aliexpress",
@@ -74,11 +74,11 @@
     },
     {
       "status": "Onderweg",
-      "patroon": "nu bij |onderweg|op weg|in transit|unterwegs|sorteercentrum|regio van herkomst|update voor pakket|verlaten|opgehaald door|verzonden|shipped|versendet|douane|customs"
+      "patroon": "nu bij |onderweg|op weg|in transit|unterwegs|sorteercentrum|regio van herkomst|update voor pakket|verlaten|opgehaald door|verzonden|shipped|versendet|douane|customs|on the move|on the way|on its way|bij lokale vervoerder|^bezorgupdate:|herinnering: je pakket|aangekomen in"
     },
     {
       "status": "Besteld",
-      "patroon": "bedankt voor je bestelling|bestelling is geplaatst|bestellingen? bevestigd|bestelling .{0,40}bevestigd|order .*confirmed|wordt ingepakt|order received|bestätigt"
+      "patroon": "bedankt voor je bestelling|bestelling is geplaatst|bestellingen? bevestigd|bestelling .{0,40}bevestigd|order .*confirmed|wordt ingepakt|order received|bestätigt|ready to ship|is aangemeld|nieuw pakket van"
     }
   ],
   "bezorgers": [
