@@ -131,6 +131,10 @@
       "afzender": [
         "gls"
       ],
+      "linkCodes": [
+        "gls-info\\.nl/Tracking\\?trackid=([A-Z0-9]{8,12})\\b",
+        "gls-group\\.(?:com|eu)/[^\\s\"'<>]*?[?&]match=([A-Z0-9]{8,12})\\b"
+      ],
       "volgUrl": "https://gls-group.com/NL/nl/volg-je-pakket?match={code}"
     },
     {
