@@ -11,3 +11,5 @@ Een bezorger met een kaal codeformaat (zoals Aramex: 11 cijfers) krijgt `woorden
 Staat de code alleen in een link (zoals bij 123accu met GLS), gebruik dan `linkCodes`: een patroon voor die link, met de code in groep 1. De app neemt alleen de code over en bouwt de volglink zelf. Oudere apps negeren dit veld; dat is veilig, ze vinden dan alleen geen code.
 
 Onder **Releases** staan de APK's voor de update-melding in de app.
+
+Bezorgmails ("je pakket is bezorgd") van een bezorger koppelt de app aan het pakket van de winkel via de track & trace-code (vanaf app-build met regels versie 4). De code moet dus te vinden zijn: in het onderwerp, in de tekst (`codes`) of in een link (`linkCodes`).
