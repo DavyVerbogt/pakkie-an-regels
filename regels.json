@@ -1,5 +1,5 @@
 {
-  "versie": 3,
+  "versie": 4,
   "gmailZoekopdracht": "newer_than:60d -in:spam -in:trash (from:(aliexpress OR bol.com OR postnl OR dhl OR dpd OR gls OR ups OR amazon OR coolblue OR belsimpel OR dbrand) OR subject:(pakket OR bestelling OR bezorgd OR bezorging OR verzonden OR onderweg OR \"track & trace\" OR order OR shipped OR zending OR shipment OR \"Pakkie-an:\"))",
   "winkels": [
     {
@@ -133,7 +133,8 @@
       ],
       "linkCodes": [
         "gls-info\\.nl/Tracking\\?trackid=([A-Z0-9]{8,12})\\b",
-        "gls-group\\.(?:com|eu)/[^\\s\"'<>]*?[?&]match=([A-Z0-9]{8,12})\\b"
+        "gls-group\\.(?:com|eu)/[^\\s\"'<>]*?[?&]match=([A-Z0-9]{8,12})\\b",
+        "gls-info\\.nl/tracking/ttlink\\?parcelNo=(\\d{11,14})\\b"
       ],
       "volgUrl": "https://www.gls-info.nl/Tracking?trackid={code}&zipcode={postcode}&lang=NL"
     },
