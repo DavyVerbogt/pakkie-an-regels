@@ -1,5 +1,5 @@
 {
-  "versie": 2,
+  "versie": 3,
   "gmailZoekopdracht": "newer_than:60d -in:spam -in:trash (from:(aliexpress OR bol.com OR postnl OR dhl OR dpd OR gls OR ups OR amazon OR coolblue OR belsimpel OR dbrand) OR subject:(pakket OR bestelling OR bezorgd OR bezorging OR verzonden OR onderweg OR \"track & trace\" OR order OR shipped OR zending OR shipment OR \"Pakkie-an:\"))",
   "winkels": [
     {
@@ -131,11 +131,28 @@
       "afzender": [
         "gls"
       ],
-      "volgUrl": "https://gls-group.com/NL/nl/volg-je-pakket?match={code}"
+      "linkCodes": [
+        "gls-info\\.nl/Tracking\\?trackid=([A-Z0-9]{8,12})\\b",
+        "gls-group\\.(?:com|eu)/[^\\s\"'<>]*?[?&]match=([A-Z0-9]{8,12})\\b"
+      ],
+      "volgUrl": "https://www.gls-info.nl/Tracking?trackid={code}&zipcode={postcode}&lang=NL"
+    },
+    {
+      "naam": "Aramex",
+      "codes": [
+        "\\d{11}"
+      ],
+      "afzender": [
+        "aramex"
+      ],
+      "woorden": [
+        "aramex"
+      ],
+      "volgUrl": "https://www.aramex.com/track/results?ShipmentNumber={code}"
     }
   ],
   "bezorgdag": "\\b(?:op|vanaf|uiterlijk)\\s+((?:maan|dins|woens|donder|vrij|zater|zon)dag|morgen|vandaag)\\b[^.|]{0,80}?(?:bel|bezorg|lever|langs|komt|aan\\b)",
-  "openenAls": "nu bij |onderweg|op weg|komen we|verzonden|shipped|bezorgmoment|pakket|sorteercentrum|verlaten|opgehaald|douane",
+  "openenAls": "nu bij |onderweg|op weg|komen we|verzonden|shipped|bezorgmoment|pakket|sorteercentrum|verlaten|opgehaald|douane|on the move|on the way|on its way|in transit|picked up",
   "nietOpenenAls": "bezorgd|afgeleverd|delivered|bevestigd|ingepakt|geplaatst|betaling",
   "deelOnderwerp": "Pakkie-an:"
 }
