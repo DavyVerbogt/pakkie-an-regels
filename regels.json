@@ -1,5 +1,5 @@
 {
-  "versie": 5,
+  "versie": 6,
   "gmailZoekopdracht": "newer_than:60d -in:spam -in:trash (from:(aliexpress OR bol.com OR postnl OR dhl OR dpd OR gls OR ups OR amazon OR coolblue OR belsimpel OR dbrand) OR subject:(pakket OR bestelling OR bezorgd OR bezorging OR verzonden OR onderweg OR \"track & trace\" OR order OR shipped OR zending OR shipment OR \"Pakkie-an:\"))",
   "winkels": [
     {
@@ -74,7 +74,7 @@
     },
     {
       "status": "Onderweg",
-      "patroon": "nu bij |onderweg|op weg|in transit|unterwegs|sorteercentrum|regio van herkomst|update voor pakket|verlaten|opgehaald door|verzonden|shipped|versendet|douane|customs|on the move|on the way|on its way|bij lokale vervoerder|^bezorgupdate:|herinnering: je pakket|aangekomen in|in uw land|importinklaring|leveringscentrum|wereldwijde transit|binnenkort .{0,30}bezorgen|we bezorgen binnenkort"
+      "patroon": "nu bij |onderweg|op weg|in transit|unterwegs|sorteercentrum|regio van herkomst|update voor pakket|verlaten|opgehaald door|verzonden|shipped|versendet|douane|customs|on the move|on the way|on its way|bij lokale vervoerder|^bezorgupdate:|herinnering: je pakket|aangekomen in|in uw land|importinklaring|leveringscentrum|wereldwijde transit|binnenkort .{0,30}bezorgen|we bezorgen binnenkort|^verwacht: je pakket"
     },
     {
       "status": "Besteld",
