@@ -13,3 +13,7 @@ Staat de code alleen in een link (zoals bij 123accu met GLS), gebruik dan `linkC
 Onder **Releases** staan de APK's voor de update-melding in de app.
 
 Bezorgmails ("je pakket is bezorgd") van een bezorger koppelt de app aan het pakket van de winkel via de track & trace-code (vanaf app-build met regels versie 4). De code moet dus te vinden zijn: in het onderwerp, in de tekst (`codes`) of in een link (`linkCodes`).
+
+Vanaf regels versie 5 (app-build met PR 24):
+- `negeerAls`: onderwerpen die nooit een pakket zijn, zoals een antwoord van een klantenservice (`Re: ...`).
+- `coupons`: couponmails van een winkel (bijvoorbeeld AliExpress bij vertraagde levering). `bestelling` vindt het bestelnummer in de mailtekst (groep 1), `url` is de bestelpagina met `{bestelling}` erin. De app toont dan een knop "Coupon ophalen" bij dat pakket. Oudere apps negeren beide velden.
