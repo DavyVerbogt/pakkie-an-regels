@@ -1,5 +1,5 @@
 {
-  "versie": 6,
+  "versie": 7,
   "gmailZoekopdracht": "newer_than:60d -in:spam -in:trash (from:(aliexpress OR bol.com OR postnl OR dhl OR dpd OR gls OR ups OR amazon OR coolblue OR belsimpel OR dbrand) OR subject:(pakket OR bestelling OR bezorgd OR bezorging OR verzonden OR onderweg OR \"track & trace\" OR order OR shipped OR zending OR shipment OR \"Pakkie-an:\"))",
   "winkels": [
     {
@@ -62,7 +62,7 @@
     },
     {
       "status": "Bezorgd",
-      "patroon": "bezorgd|afgeleverd|delivered|zugestellt"
+      "patroon": "\\b(?:bezorgd|afgeleverd|delivered|zugestellt)\\b"
     },
     {
       "status": "Vandaag",
@@ -74,7 +74,7 @@
     },
     {
       "status": "Onderweg",
-      "patroon": "nu bij |onderweg|op weg|in transit|unterwegs|sorteercentrum|regio van herkomst|update voor pakket|verlaten|opgehaald door|verzonden|shipped|versendet|douane|customs|on the move|on the way|on its way|bij lokale vervoerder|^bezorgupdate:|herinnering: je pakket|aangekomen in|in uw land|importinklaring|leveringscentrum|wereldwijde transit|binnenkort .{0,30}bezorgen|we bezorgen binnenkort|^verwacht: je pakket"
+      "patroon": "nu bij |onderweg|op weg|in transit|unterwegs|sorteercentrum|regio van herkomst|update voor pakket|verlaten|opgehaald door|verzonden|shipped|versendet|douane|customs|on the move|on the way|on its way|bij lokale vervoerder|^bezorgupdate:|herinnering: je pakket|aangekomen in|in uw land|importinklaring|leveringscentrum|wereldwijde transit|binnenkort .{0,30}bezorgen|we bezorgen binnenkort|^verwacht: je pakket|ontvangen door|door ons ontvangen"
     },
     {
       "status": "Besteld",
@@ -116,7 +116,7 @@
       "woorden": [
         "dpd"
       ],
-      "volgUrl": "https://tracking.dpd.de/status/nl_NL/parcel/{code}"
+      "volgUrl": "https://www.dpdgroup.com/nl/mydpd/my-parcels/search?lang=nl&parcelNumber={code}"
     },
     {
       "naam": "UPS",
@@ -156,8 +156,8 @@
     }
   ],
   "bezorgdag": "\\b(?:op|vanaf|uiterlijk)\\s+((?:maan|dins|woens|donder|vrij|zater|zon)dag|morgen|vandaag)\\b[^.|]{0,80}?(?:bel|bezorg|lever|langs|komt|aan\\b)",
-  "openenAls": "nu bij |onderweg|op weg|komen we|verzonden|shipped|bezorgmoment|pakket|sorteercentrum|verlaten|opgehaald|douane|on the move|on the way|on its way|in transit|picked up",
-  "nietOpenenAls": "bezorgd|afgeleverd|delivered|bevestigd|ingepakt|geplaatst|betaling",
+  "openenAls": "nu bij |onderweg|op weg|komen we|verzonden|shipped|bezorgmoment|pakket|sorteercentrum|verlaten|opgehaald|douane|on the move|on the way|on its way|in transit|picked up|ontvangen door",
+  "nietOpenenAls": "\\b(?:bezorgd|afgeleverd|delivered)\\b|bevestigd|ingepakt|geplaatst|betaling",
   "deelOnderwerp": "Pakkie-an:",
   "negeerAls": "^\\s*(?:re|fw|fwd|antw|doorst)\\s*:",
   "coupons": [
